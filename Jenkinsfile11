@@ -18,22 +18,29 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                // Build the image
-                sh 'docker build -t todo . --this-is-an-invalid-option'
-
-                // Run the container
+                // Build the Docker image
                 sh 'docker build -t todo .'
+
+                // Run first container on port 8000
+                sh 'docker run -d -p 8000:8000 --name todo_container1 todo'
+
+                // Run second container on port 8001
+                sh 'docker run -d -p 8001:8000 --name todo_container2 todo'
+
+                // Verify both containers
+                sh 'docker ps'
             }
+
             post {
                 always {
                     echo 'Waiting for 2 minutes before stopping and deleting containers...'
                     sleep 120
 
-                    echo 'Stopping container...'
-                    sh 'docker stop todo_container'
+                    echo 'Stopping both containers...'
+                    sh 'docker stop todo_container1 todo_container2'
 
-                    echo 'Removing container...'
-                    sh 'docker rm todo_container'
+                    echo 'Removing both containers...'
+                    sh 'docker rm todo_container1 todo_container2'
                 }
             }
         }
