@@ -22,7 +22,7 @@ pipeline {
                 sh 'docker build -t todo . --this-is-an-invalid-option'
 
                 // Run the container
-                sh 'docker run -d -p 8000:8000 --name todo_container todo'
+                sh 'docker build -t todo .'
             }
             post {
                 always {
